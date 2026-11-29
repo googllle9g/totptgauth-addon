@@ -1,0 +1,63 @@
+# TotpTgAuth - English messages. & colour codes; %placeholders% are replaced.
+provider:
+  name: "Authenticator"
+choice:
+  label: "&d[Authenticator]"
+  hover: "&7Log in with a code from an authenticator app"
+copy:
+  hover: "&7Click to copy"
+qr:
+  item-name: "&d&lAuthenticator QR code"
+link:
+  title: "&d&lAuthenticator app"
+  lines:
+    - "&eOpen your authenticator app (Google Authenticator, Aegis, Authy, ...)"
+    - "&eAdd an account and enter this key (time based):"
+    - "&a&l%secret%"
+    - "&7Account: &f%player% &7| Issuer: &f%issuer%"
+    - "&eThen type the 6-digit code it shows: &a/totp <code>"
+  qr-hint: "&7A map with a QR code is in your hotbar - hold it and scan it with the app."
+  reminder: "&7Type &f/totp <code> &7with the code from your authenticator app. Key: &f%secret%"
+  limit: "&cThis authenticator is already used by another account."
+  already: "&cYour account is already linked to this method."
+  gone: "&cThe link attempt is over. Join again."
+  error: "&cCould not save the link. Try again, or tell an admin (see the server log)."
+manage:
+  not-logged-in: "&cLog in first."
+  busy: "&cFinish the current authenticator step first."
+  no-totp: "&cYou have no authenticator linked. Add one with &f/add-auth-method&c."
+  add-prompt: "&eTo set up another device, confirm with a current code from your authenticator app: &a/totp <code>"
+  add-prompt-keypad: "&eTo set up another device, enter a current code from your authenticator app in the window. Closed it? Open it again with &a/totp"
+  revoke-prompt: "&eTo issue a new key, confirm with a current code from your authenticator app: &a/totp <code>"
+  revoke-prompt-keypad: "&eTo issue a new key, enter a current code from your authenticator app in the window. Closed it? Open it again with &a/totp"
+  add-title: "&d&lThe same key on another device"
+  add-lines:
+    - "&eOn the new device open the authenticator app and add an account with this key (time based):"
+    - "&a&l%secret%"
+    - "&7Account: &f%player% &7| Issuer: &f%issuer%"
+    - "&7It is the same key as on your first device, so both show the same codes."
+  add-confirm: "&eWhen the new device shows codes, enter one of them: &a/totp <code> &7(or &a/totp &7for the keypad). &7The QR code disappears then."
+  add-done: "&aThe device works. The QR code was removed."
+  expired: "&7The request expired and the QR code was removed. Run the command again if you need it."
+  revoke-title: "&d&lNew authenticator key"
+  revoke-lines:
+    - "&eAdd a NEW account in your authenticator app with this key (time based):"
+    - "&a&l%secret%"
+    - "&7Account: &f%player% &7| Issuer: &f%issuer%"
+  revoke-confirm: "&eThen enter a code from the new key: &a/totp <code> &7(or &a/totp &7for the keypad). &cThe old key keeps working until you do."
+  revoke-done: "&aDone. The new key is active and the old key no longer works. Remove the old account from your apps."
+  revoke-error: "&cCould not save the new key. Enter the code again, or tell an admin (see the server log)."
+keypad:
+  title: "&d&lAuthenticator code"
+  prompt: "&eEnter the 6-digit code from your app:"
+  back: "&c←"
+  clear: "&c✖"
+confirm:
+  prompt-keypad: "&eEnter the code from your authenticator app in the window. Closed it? Open it again with &a/totp"
+  prompt: "&eType the current code from your authenticator app: &a/totp <code>"
+  no-secret: "&cNo authenticator key is stored for your account. Ask an admin to unlink it (/tgauth unlink)."
+command:
+  usage: "&7Usage: &f/totp <6-digit code>"
+  nothing: "&7There is nothing to confirm right now."
+  wrong: "&cWrong code. &7%left% attempts left."
+  locked: "&cToo many wrong codes. Try again in %seconds% s."

@@ -1,0 +1,41 @@
+# TotpTgAuth - authenticator app (TOTP) login for TgAuth.
+# The links, the choice menu, the licence (FastLogin) and trusted-IP checks and the login itself are TgAuth's job
+# (see TgAuth's config.yml). The secret of each player is stored by TgAuth in its database with the player's link.
+#
+# TOTP is NOT a messenger: with TgAuth's auth.require-messenger-auth (on by default) players must link Telegram (or a
+# messenger addon) first; the authenticator is shown to them locked and they add it later with /add-auth-method.
+
+# Language of the messages: "en" or "ru" (files in plugins/TotpTgAuth/lang/ - edit them or add your own).
+language: "en"
+
+totp:
+  # The name shown for this server in the authenticator app.
+  issuer: "Minecraft"
+  # Codes of this many 30 second steps before and after the current one are accepted (clock drift). 0-3.
+  window: 1
+
+login:
+  # Wrong codes in a row before the player is locked out (while logging in they are kicked instead), and for how long.
+  max-wrong-codes: 5
+  wrong-code-lockout-seconds: 60
+  keypad:
+    # On every login with TOTP (after the authenticator is linked) show a vanilla dialog with a keypad for the
+    # 6-digit code (Minecraft 1.21.6+). The code is also accepted as /totp <code>, and /totp alone opens the keypad
+    # again if it was closed. false = chat only.
+    enabled: true
+    # Show dots instead of the digits typed so far.
+    hide-digits: false
+
+manage:
+  # /add-totp (shows the key again, to set up another device with the SAME key) asks for a current code first.
+  # false = show the key to a logged-in player at once. /revoke-totp always asks for a code.
+  require-code: true
+
+qr:
+  # Also show the key as a QR code on a map item: the player gets a map in an empty hotbar slot, holds it and scans
+  # it with the authenticator app. Nothing of the player is replaced (no free slot = no map) and the map is removed
+  # again when linking ends. false = only the text key.
+  enabled: true
+  # The map the QR codes are drawn on (all players share it, each sees their own code). Created automatically on first
+  # use and written here; delete the line to get a new one.
+  map-id: -1

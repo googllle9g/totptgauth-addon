@@ -1,0 +1,7 @@
+target/
+dependency-reduced-pom.xml
+.vscode
+.mvn/
+.idea/
+authtotp.iml
+libs/TgAuth.jar

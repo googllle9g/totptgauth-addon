@@ -1,0 +1,29 @@
+name: TotpTgAuth
+version: '${project.version}'
+main: net.millyland.authtotp.TotpTgAuthPlugin
+api-version: '1.21'
+description: Authenticator app (TOTP) login for TgAuth
+depend: [TgAuth]
+
+commands:
+  totp:
+    description: Type the code from your authenticator app
+    usage: /totp <code>
+    permission: totpauth.use
+
+  add-totp:
+    description: Show your authenticator key again to set up another device with the same key
+    usage: /add-totp
+    permission: totpauth.manage
+  revoke-totp:
+    description: Issue a new authenticator key; the old key stops working
+    usage: /revoke-totp
+    permission: totpauth.manage
+
+permissions:
+  totpauth.use:
+    description: Use /totp
+    default: true
+  totpauth.manage:
+    description: Use /add-totp and /revoke-totp
+    default: true
